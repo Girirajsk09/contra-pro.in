@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contrapro - Heavy Vehicle Contractor Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Cards */
+        .cards-section {
+            padding: 4rem 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Forms */
+        .form-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Vehicle Gallery */
+        .vehicle-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .vehicle-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .vehicle-card:hover {
+            transform: scale(1.05);
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #666;
+        }
+
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+
+        .vehicle-info h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Order List */
+        .order-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">🚜 HeavyWork Pro</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('profile')">My Profile</a></li>
+                <li><a href="#" onclick="showSection('vehicles')">My Vehicles</a></li>
+                <li><a href="#" onclick="showSection('orders')">Orders</a></li>
+                <li><a href="#" onclick="showSection('post-order')">Post Order</a></li>
+            </ul>
+            <a href="#" class="cta-button" onclick="showSection('profile')">Get Started</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Heavy Vehicle Work Platform</h1>
+                <p>Connect contractors with heavy vehicle operators for construction, excavation, and infrastructure projects</p>
+                <a href="#" class="cta-button" onclick="showSection('profile')">Start Working</a>
+            </div>
+
+            <div class="cards-section">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>🚛 For Vehicle Owners</h3>
+                        <p>Showcase your heavy vehicles, equipment specifications, and experience. Get connected with contractors who need your services for their projects.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🏗️ For Contractors</h3>
+                        <p>Find reliable heavy vehicle operators in your area. Post project requirements and get quotes from experienced professionals.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📋 Project Management</h3>
+                        <p>Track your orders, manage timelines, and communicate directly with clients through our integrated platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <h2 class="section-title">Contractor Profile</h2>
+            <div class="form-section">
+                <form id="profileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Business Address *</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <select id="experience" name="experience">
+                                <option value="">Select Experience</option>
+                                <option value="1-2">1-2 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="10+">10+ years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="license">License Number</label>
+                            <input type="text" id="license" name="license">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="services">Services Offered</label>
+                        <textarea id="services" name="services" rows="4" placeholder="Describe the types of work you do (excavation, construction, road work, etc.)"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Save Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Vehicles Section -->
+        <section id="vehicles" class="section">
+            <h2 class="section-title">My Heavy Vehicles</h2>
+            
+            <div class="form-section">
+                <h3>Add New Vehicle</h3>
+                <form id="vehicleForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicleType">Vehicle Type *</label>
+                            <select id="vehicleType" name="vehicleType" required>
+                                <option value="">Select Vehicle Type</option>
+                                <option value="JCB">JCB/Backhoe Loader</option>
+                                <option value="Excavator">Excavator</option>
+                                <option value="Bulldozer">Bulldozer</option>
+                                <option value="Crane">Mobile Crane</option>
+                                <option value="Dump Truck">Dump Truck</option>
+                                <option value="Roller">Road Roller</option>
+                                <option value="Grader">Motor Grader</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleBrand">Brand/Model *</label>
+                            <input type="text" id="vehicleBrand" name="vehicleBrand" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicleYear">Year of Manufacture</label>
+                            <input type="number" id="vehicleYear" name="vehicleYear" min="1990" max="2025">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleCapacity">Capacity/Power</label>
+                            <input type="text" id="vehicleCapacity" name="vehicleCapacity" placeholder="e.g., 20 tons, 200 HP">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicleRate">Hourly Rate (₹)</label>
+                            <input type="number" id="vehicleRate" name="vehicleRate" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleStatus">Availability Status</label>
+                            <select id="vehicleStatus" name="vehicleStatus">
+                                <option value="Available">Available</option>
+                                <option value="Busy">Currently Busy</option>
+                                <option value="Maintenance">Under Maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleDescription">Vehicle Description</label>
+                        <textarea id="vehicleDescription" name="vehicleDescription" rows="3" placeholder="Additional details, attachments, special features..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Add Vehicle</button>
+                </form>
+            </div>
+
+            <div class="form-section">
+                <h3>Your Vehicles</h3>
+                <div class="vehicle-gallery" id="vehicleGallery">
+                    <!-- Sample vehicles -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-image">🚜</div>
+                        <div class="vehicle-info">
+                            <h4>JCB 3DX Super</h4>
+                            <p><strong>Year:</strong> 2020</p>
+                            <p><strong>Capacity:</strong> 85 HP</p>
+                            <p><strong>Rate:</strong> ₹1,200/hour</p>
+                            <p><strong>Status:</strong> <span style="color: green;">Available</span></p>
+                        </div>
+                    </div>
+                    <div class="vehicle-card">
+                        <div class="vehicle-image">🚛</div>
+                        <div class="vehicle-info">
+                            <h4>Tata 1618 Tipper</h4>
+                            <p><strong>Year:</strong> 2019</p>
+                            <p><strong>Capacity:</strong> 16 tons</p>
+                            <p><strong>Rate:</strong> ₹800/hour</p>
+                            <p><strong>Status:</strong> <span style="color: orange;">Busy</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="section">
+            <h2 class="section-title">Work Orders</h2>
+            
+            <div class="form-section">
+                <h3>Recent Orders</h3>
+                <div id="ordersList">
+                    <div class="order-item">
+                        <div class="order-header">
+                            <h4>Construction Site Excavation</h4>
+                            <span class="order-status status-active">Active</span>
+                        </div>
+                        <p><strong>Client:</strong> ABC Construction Ltd.</p>
+                        <p><strong>Location:</strong> Nagpur, Maharashtra</p>
+                        <p><strong>Duration:</strong> 5 days</p>
+                        <p><strong>Vehicle Required:</strong> JCB/Excavator</p>
+                        <p><strong>Rate:</strong> ₹1,200/hour</p>
+                        <p><strong>Start Date:</strong> 2025-08-10</p>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="order-header">
+                            <h4>Road Development Project</h4>
+                            <span class="order-status status-pending">Pending</span>
+                        </div>
+                        <p><strong>Client:</strong> Municipal Corporation</p>
+                        <p><strong>Location:</strong> Pune, Maharashtra</p>
+                        <p><strong>Duration:</strong> 10 days</p>
+                        <p><strong>Vehicle Required:</strong> Road Roller, Grader</p>
+                        <p><strong>Rate:</strong> ₹1,500/hour</p>
+                        <p><strong>Start Date:</strong> 2025-08-15</p>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="order-header">
+                            <h4>Residential Complex Foundation</h4>
+                            <span class="order-status status-completed">Completed</span>
+                        </div>
+                        <p><strong>Client:</strong> XYZ Developers</p>
+                        <p><strong>Location:</strong> Mumbai, Maharashtra</p>
+                        <p><strong>Duration:</strong> 3 days</p>
+                        <p><strong>Vehicle Required:</strong> Excavator</p>
+                        <p><strong>Rate:</strong> ₹1,000/hour</p>
+                        <p><strong>Completed Date:</strong> 2025-08-01</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Post Order Section -->
+        <section id="post-order" class="section">
+            <h2 class="section-title">Post Work Order</h2>
+            
+            <div class="form-section">
+                <form id="orderForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectTitle">Project Title *</label>
+                            <input type="text" id="projectTitle" name="projectTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientName">Client/Company Name *</label>
+                            <input type="text" id="clientName" name="clientName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectLocation">Project Location *</label>
+                        <textarea id="projectLocation" name="projectLocation" rows="2" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicleNeeded">Vehicle Type Needed *</label>
+                            <select id="vehicleNeeded" name="vehicleNeeded" required>
+                                <option value="">Select Vehicle Type</option>
+                                <option value="JCB">JCB/Backhoe Loader</option>
+                                <option value="Excavator">Excavator</option>
+                                <option value="Bulldozer">Bulldozer</option>
+                                <option value="Crane">Mobile Crane</option>
+                                <option value="Dump Truck">Dump Truck</option>
+                                <option value="Roller">Road Roller</option>
+                                <option value="Grader">Motor Grader</option>
+                                <option value="Multiple">Multiple Vehicles</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectDuration">Project Duration</label>
+                            <input type="text" id="projectDuration" name="projectDuration" placeholder="e.g., 5 days, 2 weeks">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Preferred Start Date</label>
+                            <input type="date" id="startDate" name="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget Range (₹/hour)</label>
+                            <input type="text" id="budget" name="budget" placeholder="e.g., 1000-1500">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDescription">Project Description *</label>
+                        <textarea id="projectDescription" name="projectDescription" rows="4" required placeholder="Describe the work requirements, site conditions, and any special requirements..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person</label>
+                            <input type="text" id="contactPerson" name="contactPerson">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Contact Phone *</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Post Work Order</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation function
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+        }
+
+        // Form handlers
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Profile saved successfully!');
+        });
+
+        document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const vehicleData = Object.fromEntries(formData);
+            
+            // Add vehicle to gallery
+            addVehicleToGallery(vehicleData);
+            
+            // Reset form
+            e.target.reset();
+            alert('Vehicle added successfully!');
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const orderData = Object.fromEntries(formData);
+            
+            // Add order to list
+            addOrderToList(orderData);
+            
+            // Reset form
+            e.target.reset();
+            alert('Work order posted successfully!');
+        });
+
+        // Function to add vehicle to gallery
+        function addVehicleToGallery(vehicleData) {
+            const gallery = document.getElementById('vehicleGallery');
+            const vehicleCard = document.createElement('div');
+            vehicleCard.className = 'vehicle-card';
+            
+            const vehicleIcons = {
+                'JCB': '🚜',
+                'Excavator': '🏗️',
+                'Bulldozer': '🚧',
+                'Crane': '🏗️',
+                'Dump Truck': '🚛',
+                'Roller': '🛤️',
+                'Grader': '🚜',
+                'Other': '🚚'
+            };
+            
+            const icon = vehicleIcons[vehicleData.vehicleType] || '🚚';
+            
+            vehicleCard.innerHTML = `
+                <div class="vehicle-image">${icon}</div>
+                <div class="vehicle-info">
+                    <h4>${vehicleData.vehicleBrand}</h4>
+                    <p><strong>Type:</strong> ${vehicleData.vehicleType}</p>
+                    <p><strong>Year:</strong> ${vehicleData.vehicleYear || 'N/A'}</p>
+                    <p><strong>Capacity:</strong> ${vehicleData.vehicleCapacity || 'N/A'}</p>
+                    <p><strong>Rate:</strong> ₹${vehicleData.vehicleRate || 'N/A'}/hour</p>
+                    <p><strong>Status:</strong> <span style="color: ${vehicleData.vehicleStatus === 'Available' ? 'green' : vehicleData.vehicleStatus === 'Busy' ? 'orange' : 'red'};">${vehicleData.vehicleStatus}</span></p>
+                </div>
+            `;
+            
+            gallery.appendChild(vehicleCard);
+        }
+
+        // Function to add order to list
+        function addOrderToList(orderData) {
+            const ordersList = document.getElementById('ordersList');
+            const orderItem = document.createElement('div');
+            orderItem.className = 'order-item';
+            
+            orderItem.innerHTML = `
+                <div class="order-header">
+                    <h4>${orderData.projectTitle}</h4>
+                    <span class="order-status status-pending">Pending</span>
+                </div>
+                <p><strong>Client:</strong> ${orderData.clientName}</p>
+                <p><strong>Location:</strong> ${orderData.projectLocation}</p>
+                <p><strong>Duration:</strong> ${orderData.projectDuration || 'TBD'}</p>
+                <p><strong>Vehicle Required:</strong> ${orderData.vehicleNeeded}</p>
+                <p><strong>Budget:</strong> ₹${orderData.budget || 'Negotiable'}</p>
+                <p><strong>Start Date:</strong> ${orderData.startDate || 'TBD'}</p>
+                <p><strong>Contact:</strong> ${orderData.contactPhone}</p>
+            `;
+            
+            ordersList.insertBefore(orderItem, ordersList.firstChild);
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
